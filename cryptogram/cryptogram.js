@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const message = `Congratulations! You solved the cryptogram:<br><br>"<strong>${currentPhrase}</strong>"<br><br>- ${currentAuthor}`;
         createSoloGameOverlay(
             message,
-            () => window.open('https://buymeacoffee.com/alexandramcvay', '_blank'), // Donate button
+            () => window.open('https://ko-fi.com/alexmcvay', '_blank'), // Donate button
             () => location.reload(), // Replay button reloads the page
             () => window.location.href = '../index.html', // Home button redirects to index.html
             { accentColor: 'var(--primary-color)' } // Use the accent color from styles.css

@@ -318,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Display the game end overlay with the winner
             createGameEndOverlay(
                 winner,
-                () => window.open('https://buymeacoffee.com/alexandramcvay', '_blank'), // Donate button
+                () => window.open('https://ko-fi.com/alexmcvay', '_blank'), // Donate button
                 () => location.reload(), // Replay button reloads the page
                 () => window.location.href = '../index.html', // Home button redirects to index.html
                 { accentColor: 'var(--primary-color)' } // Use the accent color from styles.css
@@ -336,7 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Display the game end overlay for a draw
             createGameEndOverlay(
                 'Draw',
-                () => window.open('https://buymeacoffee.com/alexandramcvay', '_blank'), // Donate button
+                () => window.open('https://ko-fi.com/alexmcvay', '_blank'), // Donate button
                 () => location.reload(), // Replay button reloads the page
                 () => window.location.href = '../index.html', // Home button redirects to index.html
                 { accentColor: 'var(--primary-color)' } // Use the accent color from styles.css
@@ -447,7 +447,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Display the game end overlay with the winner
         createGameEndOverlay(
             `${winner} wins by forfeit!`,
-            () => window.open('https://buymeacoffee.com/alexandramcvay', '_blank'), // Donate button
+            () => window.open('https://ko-fi.com/alexmcvay', '_blank'), // Donate button
             () => location.reload(), // Replay button reloads the page
             () => window.location.href = '../index.html', // Home button redirects to index.html
             { accentColor: 'var(--primary-color)' } // Use the accent color from styles.css

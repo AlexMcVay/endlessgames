@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Use the createGameEndOverlay function from script.js
         createGameEndOverlay(
             result,
-            () => window.open('https://buymeacoffee.com/alexandramcvay', '_blank'),
+            () => window.open('https://ko-fi.com/alexmcvay', '_blank'),
             () => {
                 removeGameEndOverlay();
                 newGame();

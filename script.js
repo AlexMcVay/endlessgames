@@ -113,12 +113,13 @@ function createGameEndOverlay(winnerName, donateCallback, playAgainCallback, hom
     }
 
     // Create the buttons
-    const donateButton = createButton('Donate', 'https://buymeacoffee.com/alexandramcvay', true);
+    const tipPage = window.support?.page;
+    const donateButton = tipPage ? createButton('Leave a tip', tipPage, true) : null;
     const playAgainButton = createButton('Play Again', playAgainCallback);
     const homeButton = createButton('Home Screen', homeCallback);
 
     // Add buttons to container
-    buttonContainer.appendChild(donateButton);
+    if (donateButton) buttonContainer.appendChild(donateButton);
     buttonContainer.appendChild(playAgainButton);
     buttonContainer.appendChild(homeButton);
 
@@ -132,7 +133,7 @@ function createGameEndOverlay(winnerName, donateCallback, playAgainCallback, hom
 
     window.support?.milestone({
         title: 'Good game!',
-        text: 'These games are free to play. If you had fun, you can buy me a coffee. It goes to me, Alex, and helps me add more games.',
+        text: 'These games are free to play. If you had fun, you can leave a tip. It goes to me, Alex, and helps me add more games.',
         after: 2
     });
 
@@ -218,12 +219,13 @@ function createSoloGameOverlay(message, donateCallback, playAgainCallback, homeC
     }
 
     // Create the buttons
-    const donateButton = createButton('Donate', donateCallback);
+    const tipPage = window.support?.page;
+    const donateButton = tipPage ? createButton('Leave a tip', () => window.open(tipPage, '_blank', 'noopener')) : null;
     const playAgainButton = createButton('Play Again', playAgainCallback);
     const homeButton = createButton('Home Screen', homeCallback);
 
     // Add buttons to container
-    buttonContainer.appendChild(donateButton);
+    if (donateButton) buttonContainer.appendChild(donateButton);
     buttonContainer.appendChild(playAgainButton);
     buttonContainer.appendChild(homeButton);
 
@@ -236,7 +238,7 @@ function createSoloGameOverlay(message, donateCallback, playAgainCallback, homeC
 
     window.support?.milestone({
         title: 'Good game!',
-        text: 'These games are free to play. If you had fun, you can buy me a coffee. It goes to me, Alex, and helps me add more games.',
+        text: 'These games are free to play. If you had fun, you can leave a tip. It goes to me, Alex, and helps me add more games.',
         after: 2
     });
 

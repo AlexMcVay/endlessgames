@@ -1,7 +1,7 @@
 // Lets the site be installed and open without a connection.
 // Always tries the network first, so visitors get the newest version when online.
-const CACHE = "endless-games-2";
-const START = ["./", "styles.css?v=3", "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css", "script.js?v=4", "chess/chess.html", "chess/chessstyles.css?v=3", "https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js", "chess/chess.js?v=2", "checkers/checkers.html", "checkers/checkerstyles.css?v=3", "checkers/checkerlogic.js?v=2", "cryptogram/cryptogram.html", "cryptogram/cryptogram.css", "cryptogram/cryptogram.js", "hangman/hangman.html", "hangman/hangman.css", "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css", "hangman/hangman.js?v=3", "phase10/phase10.html", "styles.css", "phase10/phase10.css", "phase10/phase10.js?v=2"];
+const CACHE = "endless-games-3";
+const START = ["./", "styles.css?v=3", "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css", "script.js?v=5", "chess/chess.html", "chess/chessstyles.css?v=3", "https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js", "chess/chess.js?v=3", "checkers/checkers.html", "checkers/checkerstyles.css?v=3", "checkers/checkerlogic.js?v=3", "cryptogram/cryptogram.html", "cryptogram/cryptogram.css", "cryptogram/cryptogram.js?v=2", "hangman/hangman.html", "hangman/hangman.css", "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css", "hangman/hangman.js?v=4", "phase10/phase10.html", "styles.css", "phase10/phase10.css", "phase10/phase10.js?v=3"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => Promise.allSettled(START.map(url => cache.add(url)))).then(() => self.skipWaiting()));
