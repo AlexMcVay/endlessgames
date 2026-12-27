@@ -1,27 +1,29 @@
+// Home page: categories and search
 document.addEventListener("DOMContentLoaded", () => {
-    const categoryButtons = document.querySelectorAll(".categories li");
-    const gameCards = document.querySelectorAll(".game-card");
+    const buttons = document.querySelectorAll(".categories button");
+    const cards = document.querySelectorAll(".games-grid > a");
+    const search = document.getElementById("gameSearch");
+    if (!search) return; // game pages load this file too
+    let category = "all";
 
-    categoryButtons.forEach(button => {
-        button.addEventListener("click", () => {
-            // Remove active class from all buttons
-            categoryButtons.forEach(btn => btn.classList.remove("active"));
-            // Add active class to the clicked button
-            button.classList.add("active");
-
-            const category = button.getAttribute("data-category");
-
-            // Show/hide game cards based on category
-            gameCards.forEach(card => {
-                const cardCategories = card.getAttribute("data-category");
-                if (category === "all" || cardCategories.includes(category)) {
-                    card.style.display = "block";
-                } else {
-                    card.style.display = "none";
-                }
-            });
+    function filter() {
+        const words = search.value.trim().toLowerCase();
+        let shown = 0;
+        cards.forEach(card => {
+            const tags = [...card.querySelectorAll(".category")].map(tag => tag.textContent.trim());
+            const match = (category === "all" || tags.includes(category)) && card.querySelector("h3").textContent.toLowerCase().includes(words);
+            card.hidden = !match;
+            if (match) shown++;
         });
-    });
+        document.getElementById("noGames").hidden = shown > 0;
+    }
+
+    buttons.forEach(button => button.addEventListener("click", () => {
+        buttons.forEach(other => other.classList.toggle("active", other === button));
+        category = button.dataset.category;
+        filter();
+    }));
+    search.addEventListener("input", filter);
 });
 
 // Game End
@@ -64,7 +66,8 @@ function createGameEndOverlay(winnerName, donateCallback, playAgainCallback, hom
 
     // Create winner announcement
     const winnerText = document.createElement('h1');
-    winnerText.textContent = 'The Winner is';
+    // "Black" needs the heading, "Red wins!" or "Draw" doesn't
+    winnerText.textContent = /win|won|lost|draw|over/i.test(winnerName) ? 'Game over' : 'The winner is';
     winnerText.style.fontSize = '3rem';
     winnerText.style.marginBottom = '10px';
     winnerText.style.textAlign = 'center';
@@ -75,7 +78,7 @@ function createGameEndOverlay(winnerName, donateCallback, playAgainCallback, hom
     winner.style.fontSize = '4rem';
     winner.style.marginBottom = '40px';
     winner.style.textAlign = 'center';
-    winner.style.color = config.accentColor;
+    winner.style.color = config.accentColor === 'var(--primary-color)' ? 'var(--secondary-color)' : config.accentColor;
 
     // Create button container
     const buttonContainer = document.createElement('div');

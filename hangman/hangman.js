@@ -255,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Show game end overlay
     function showGameEnd(won) {
-        const message = won ? 'Congratulations!' : 'Game Over!';
+        const message = won ? 'You won!' : 'You lost!';
         const result = won ? 'You Won!' : 'You Lost!';
         
         // Use the createGameEndOverlay function from script.js

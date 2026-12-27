@@ -79,7 +79,7 @@ nav {
     flex: 1;
     padding: 10px 15px;
     border: 1px solid #ddd;
-    border-radius: var(--border-radius) 0 0 var(--border-radius);
+    border-radius: var(--border-radius);
     font-size: 1rem;
     outline: none;
     transition: var(--transition);
@@ -111,7 +111,10 @@ nav {
     gap: 10px;
 }
 
-.categories li {
+.categories button {
+    border: 0;
+    font: inherit;
+    min-height: 44px;
     padding: 8px 15px;
     background-color: #f0f0f0;
     border-radius: 20px;
@@ -121,12 +124,12 @@ nav {
     color: var(--text-primary);
 }
 
-.categories li:hover {
+.categories button:hover {
     background-color: #e0e0e0;
 }
 
-.categories li.active {
-    background-color: var(--primary-light);
+.categories button.active {
+    background-color: var(--primary-color);
     color: white;
 }
 
@@ -259,7 +262,7 @@ footer a{
         flex-wrap: nowrap;
     }
     
-    .categories li {
+    .categories button {
         white-space: nowrap;
     }
     
@@ -267,3 +270,6 @@ footer a{
         grid-template-columns: 1fr;
     }
 }
+.games-grid > a { color: var(--text-primary); text-decoration: none; }
+.games-grid > a[hidden] { display: none; }
+#noGames { color: var(--text-secondary); text-align: center; }

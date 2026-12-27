@@ -11,6 +11,8 @@ A web application that hosts multiple games in a single application, with a unif
 
 ## Games
 
+Playable now: Chess, Checkers, Cryptogram, Hangman and Phase 10. The rest of this list is planned. Add a card to `index.html` once a game works.
+
 - **Chess**: Classic Chess with a bot
 - **Checkers**: A classic strategy board game, where you can play locally with another person or play with the app automating the next move.
 - **Cryptogram**: A puzzle game where you decode a quote by replacing letters with other letters.

@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
         validMoves: [],
         jumpMoves: [],
         gameMode: 'two-player', // 'two-player' or 'computer'
+        chain: null, // the piece that has to keep jumping
         gameOver: false,
         redPieces: 12,
         blackPieces: 12
@@ -89,6 +90,9 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // If a piece is already selected
         if (gameState.selectedPiece) {
+            // In the middle of a multiple jump, only that piece can move
+            if (gameState.chain && !gameState.validMoves.some(m => m.toRow === row && m.toCol === col)) return;
+
             // Check if clicked on a valid move square
             const moveIndex = gameState.validMoves.findIndex(move => 
                 move.toRow === row && move.toCol === col);
@@ -128,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
         squareElement.classList.add('highlight');
         
         // Find valid moves
-        gameState.validMoves = findValidMoves(row, col);
+        gameState.validMoves = legalMoves(row, col);
         
         // Check if there are mandatory jumps
         gameState.jumpMoves = gameState.validMoves.filter(move => move.isJump);
@@ -141,6 +145,18 @@ document.addEventListener('DOMContentLoaded', () => {
             const moveSquare = getSquareElement(move.toRow, move.toCol);
             moveSquare.classList.add('valid-move');
         });
+    }
+
+    // Moves this piece may make now: if anything can jump, only jumps count
+    function legalMoves(row, col) {
+        const piece = gameState.board[row][col];
+        const moves = findValidMoves(row, col);
+        return mustJump(piece.type) ? moves.filter(move => move.isJump) : moves;
+    }
+
+    function mustJump(player) {
+        return gameState.board.some((line, row) => line.some((piece, col) =>
+            piece && piece.type === player && findValidMoves(row, col).some(move => move.isJump)));
     }
 
     // Clear all selections and highlights
@@ -244,6 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         
         // Check for king promotion
+        const wasKing = piece.isKing;
         const isKingRow = (piece.type === 'red' && move.toRow === 0) || 
                          (piece.type === 'black' && move.toRow === 7);
         if (isKingRow) {
@@ -260,15 +277,23 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Check for additional jumps
         let additionalJumps = [];
-        if (move.isJump) {
+        if (move.isJump && piece.isKing === wasKing) { // a new king's turn ends
             additionalJumps = findValidMoves(move.toRow, move.toCol).filter(m => m.isJump);
         }
         
         // If there are additional jumps possible, select the piece again
         if (move.isJump && additionalJumps.length > 0) {
+            gameState.chain = { row: move.toRow, col: move.toCol };
             selectPiece(move.toRow, move.toCol);
+            if (piece.type === 'black' && gameState.gameMode === 'computer') {
+                const game = gameState.game;
+                setTimeout(() => {
+                    if (game === gameState.game) makeMove(additionalJumps[Math.floor(Math.random() * additionalJumps.length)]);
+                }, 500);
+            }
         } else {
             // End turn
+            gameState.chain = null;
             switchTurn();
         }
         
@@ -284,7 +309,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // If it's computer's turn and game mode is vs computer
         if (gameState.currentPlayer === 'black' && gameState.gameMode === 'computer' && !gameState.gameOver) {
             // Wait a bit before computer makes a move
-            setTimeout(computerMove, 800);
+            const game = gameState.game;
+            setTimeout(() => { if (game === gameState.game && !gameState.gameOver) computerMove(); }, 800);
         }
     }
 
@@ -348,13 +374,15 @@ document.addEventListener('DOMContentLoaded', () => {
         selectPiece(selectedPiece.row, selectedPiece.col);
         
         // Wait a bit and then make the move
+        const game = gameState.game;
         setTimeout(() => {
-            makeMove(selectedMove);
+            if (game === gameState.game) makeMove(selectedMove);
         }, 500);
     }
 
     // Function to handle game over
     function handleGameOver(winner) {
+        gameState.gameOver = true;
         createGameEndOverlay(
             winner,
             () => window.open('https://buymeacoffee.com/alexandramcvay', '_blank'), // Donate button
@@ -416,6 +444,8 @@ document.addEventListener('DOMContentLoaded', () => {
         gameState.validMoves = [];
         gameState.jumpMoves = [];
         gameState.gameOver = false;
+        gameState.chain = null;
+        gameState.game = (gameState.game || 0) + 1; // cancels moves still waiting from the last game
         gameState.redPieces = 12;
         gameState.blackPieces = 12;
         

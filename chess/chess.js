@@ -97,12 +97,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const board = chess.board();
         for (let row = 0; row < 8; row++) {
             for (let col = 0; col < 8; col++) {
-                const displayRow = boardFlipped ? 7 - row : row;
-                const displayCol = boardFlipped ? 7 - col : col;
-                
                 const piece = board[row][col];
                 if (piece) {
-                    const squarePos = files[displayCol] + ranks[displayRow];
+                    const squarePos = files[col] + ranks[row];
                     const square = document.querySelector(`.square[data-pos="${squarePos}"]`);
                     
                     if (square) {
@@ -141,8 +138,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const square = event.currentTarget;
         const pos = square.dataset.pos;
         
-        // If a promotion is pending, ignore clicks
+        // Ignore clicks while a promotion is pending or the computer is thinking
         if (pendingPromotion) return;
+        if (gameMode === 'computer' && chess.turn() === 'b') return;
         
         // If a square is already selected
         if (selectedSquare) {
@@ -152,8 +150,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 to: pos,
             };
             
-            // Check if this is a pawn promotion move
-            if (isPawnPromotion(move)) {
+            // Check if this is a legal pawn promotion move
+            if (isPawnPromotion(move) && chess.moves({ square: move.from, verbose: true }).some(m => m.to === move.to)) {
                 pendingPromotion = move;
                 showPromotionDialog();
                 return;
@@ -254,7 +252,8 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Make a computer move
     function makeComputerMove() {
-        if (chess.game_over()) return;
+        // The game may have been reset or undone while this was waiting
+        if (chess.game_over() || gameMode !== 'computer' || chess.turn() !== 'b') return;
         
         // Get all legal moves
         const moves = chess.moves({ verbose: true });
@@ -399,9 +398,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Event listener for undo move button
     document.getElementById('undoMove').addEventListener('click', () => {
         if (gameMode === 'computer') {
-            // Undo both computer's move and player's move
+            // Go back to the player's last turn
             chess.undo();
-            chess.undo();
+            if (chess.turn() === 'b') chess.undo();
         } else {
             chess.undo();
         }
@@ -425,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lastMove = null;
         gameMode = 'computer';
         document.getElementById('playLocal').classList.add('secondary');
-        document.getElementById('playComputer').classList.remove();
+        document.getElementById('playComputer').classList.remove('secondary');
         updateBoard();
     });
     
@@ -435,7 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lastMove = null;
         gameMode = 'local';
         document.getElementById('playComputer').classList.add('secondary');
-        document.getElementById('playLocal').classList.remove();
+        document.getElementById('playLocal').classList.remove('secondary');
         updateBoard();
     });
     
