@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="../styles.css?v=3">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="chessstyles.css?v=3">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#4a00c8">
+    <link rel="icon" href="../icon-192.png">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <meta name="apple-mobile-web-app-title" content="Games">
 </head>
 <body>
     <header>
@@ -72,5 +77,6 @@
     <script src="../script.js?v=3"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
     <script src="chess.js?v=2"></script>
+    <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js").catch(() => {});</script>
 </body>
 </html>

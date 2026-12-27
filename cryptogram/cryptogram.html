@@ -6,6 +6,11 @@
     <title>Cryptogram - Endless Games</title>
     <link rel="stylesheet" href="../styles.css?v=3">
     <link rel="stylesheet" href="cryptogram.css">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#4a00c8">
+    <link rel="icon" href="../icon-192.png">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <meta name="apple-mobile-web-app-title" content="Games">
 </head>
 <body>
     <header>
@@ -49,5 +54,6 @@
     </footer>
     <script src="../script.js?v=3"></script>
     <script src="cryptogram.js"></script>
+    <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js").catch(() => {});</script>
 </body>
 </html>
