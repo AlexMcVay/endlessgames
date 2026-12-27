@@ -77,6 +77,11 @@
 .cryptogram-cell input.correct {
     background-color: #d4edda !important;
     color: #155724 !important;
+    -webkit-text-fill-color: #155724;
+    opacity: 1;
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: none;
 }
 
 /* Incorrect answer styling */

@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const status = document.getElementById('cryptogramStatus');
 
     let quote;
+    let lastRight = {};
     let cells = []; // one per letter: { input, number, plain }
 
     function shuffle(items) {
@@ -71,10 +72,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const entry = { input, number, plain };
         cells.push(entry);
-        input.addEventListener('focus', () => input.select());
+        input.addEventListener('focus', () => caretToEnd(input));
         input.addEventListener('input', event => handleInput(event, entry));
         input.addEventListener('keydown', event => handleKeyDown(event, entry));
         return box;
+    }
+
+    // Selecting the letter instead would open the phone's Copy menu over the puzzle
+    function caretToEnd(input) {
+        input.setSelectionRange(input.value.length, input.value.length);
     }
 
     // Shows a guess in every box with the same number
@@ -85,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
             void c.input.offsetWidth; // restart the shake
             if (state === 'incorrect') c.input.classList.add('incorrect', 'shake');
             if (state === 'correct') c.input.classList.add('correct');
-            c.input.readOnly = state === 'correct';
+            c.locked = state === 'correct';
         });
     }
 
@@ -99,15 +105,19 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!typed) {
             fill(entry.number, '');
             say('');
+        } else if (typed === lastRight.letter && Date.now() - lastRight.time < 250) {
+            fill(entry.number, ''); // some phone keyboards repeat a letter into the next box
         } else if (typed !== entry.plain) {
             fill(entry.number, typed, 'incorrect');
             say(`${typed} is wrong for number ${entry.number}. Try another letter.`, 'incorrect');
-            entry.input.select();
+            caretToEnd(entry.input);
         } else {
             fill(entry.number, typed, 'correct');
             say(`Yes! Number ${entry.number} is ${typed}.`, 'correct');
-            if (cells.every(c => c.input.readOnly)) handleGameOver();
-            else move(entry, 1, true);
+            lastRight = { letter: typed, time: Date.now() };
+            if (cells.every(c => c.locked)) handleGameOver();
+            else move(entry, 1);
+            cells.forEach(c => { c.input.disabled = !!c.locked; });
         }
     }
 
@@ -115,18 +125,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
             event.preventDefault();
             move(entry, event.key === 'ArrowRight' ? 1 : -1);
-        } else if (event.key === 'Backspace' && (entry.input.readOnly || !entry.input.value)) {
+        } else if (event.key === 'Backspace' && !entry.input.value) {
             event.preventDefault();
             move(entry, -1);
         }
     }
 
-    // Goes to the next box; after a right answer, to the next one still unsolved
-    function move(entry, step, unsolvedOnly) {
+    // Goes to the next box that isn't solved yet
+    function move(entry, step) {
         const start = cells.indexOf(entry);
         for (let k = 1; k < cells.length; k++) {
             const c = cells[(start + step * k + cells.length * k) % cells.length];
-            if (!unsolvedOnly || !c.input.readOnly) {
+            if (!c.locked) {
                 c.input.focus();
                 return;
             }
