@@ -130,6 +130,12 @@ function createGameEndOverlay(winnerName, donateCallback, playAgainCallback, hom
     // Add to document body
     document.body.appendChild(overlay);
 
+    window.support?.milestone({
+        title: 'Good game!',
+        text: 'These games are free to play. If you had fun, you can buy me a coffee. It goes to me, Alex, and helps me add more games.',
+        after: 2
+    });
+
     // Return the overlay element in case the caller needs to modify it
     return overlay;
 }
@@ -227,6 +233,12 @@ function createSoloGameOverlay(message, donateCallback, playAgainCallback, homeC
 
     // Add to document body
     document.body.appendChild(overlay);
+
+    window.support?.milestone({
+        title: 'Good game!',
+        text: 'These games are free to play. If you had fun, you can buy me a coffee. It goes to me, Alex, and helps me add more games.',
+        after: 2
+    });
 
     // Return the overlay element in case the caller needs to modify it
     return overlay;

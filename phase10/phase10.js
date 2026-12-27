@@ -1079,6 +1079,12 @@ class Phase10Game {constructor() {
     }
 
     showGameOverScreen(winner) {
+        window.support?.milestone({
+        title: 'Good game!',
+        text: 'These games are free to play. If you had fun, you can buy me a coffee. It goes to me, Alex, and helps me add more games.',
+        after: 2
+    });
+
         const finalScores = document.getElementById('finalScores');
         finalScores.innerHTML = '';
 
